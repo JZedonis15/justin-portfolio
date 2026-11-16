@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"?
+<html lang="en">
 
 <head>
 	<meta charset="UTF-8">
@@ -31,7 +31,7 @@
 		<section>
 			<h2>My Background</h2>
 			<p>My name is Justin Zedonis, and I am an Information Technology student with a strong interest in computers, troubleshooting, and technical problem-solving.</p>
-			<p>I am currently pursuing an Associate of Science in INformation Technology at Campus. My education is helping me develop a foundation in computer systems and modern technology.</p>
+			<p>I am currently pursuing an Associate of Science in Information Technology at Campus. My education is helping me develop a foundation in computer systems and modern technology.</p>
 		</section>
 		<section>
 			<h2>Technical Skills</h2>
@@ -68,10 +68,112 @@
 				<p>Github:<a href="https://github.com/JZedonis15">View My GitHub Profile</a></p>
 			</address>
 		</section>
+		
+		<section aria-labelledby="contact-form-heading">
+			<h2 id="contact-form-heading">Contact Me</h2>
+			<p>Have a question or want to connect? Fill out the form below.</p>
+
+		<form id="contact-form" novalidate>
+			<fieldset>
+				<legend>Your Contact Information</legend>
+
+				<label for="contact-name">Full Name</label>
+				<input type="text" id="contact-name" name="name"
+                   autocomplete="name" required
+                   aria-describedby="name-error">
+				<p id="name-error" class="form-error" hidden></p>
+
+				<label for="contact-email">Email Address</label>
+				<input type="email" id="contact-email" name="email"
+                   autocomplete="email" required
+                   aria-describedby="email-error">
+				<p id="email-error" class="form-error" hidden></p>
+			</fieldset>
+
+			<fieldset>
+				<legend>Your Message</legend>
+
+				<label for="contact-message">Message</label>
+				<textarea id="contact-message" name="message"
+                      rows="5" required
+                      aria-describedby="message-error"></textarea>
+				<p id="message-error" class="form-error" hidden></p>
+			</fieldset>
+
+			<button type="submit">Send Message</button>
+			<p id="form-status" role="status" aria-live="polite"></p>
+		</form>
+		</section>
+
 	</main>
 	<footer>
 		<p>&copy; 2026 Justin Zedonis. All rights reserved.</p>
 	</footer>
+	
+	<script>
+		const form = document.getElementById("contact-form");
+
+		form.addEventListener("submit", function(event) {
+			event.preventDefault();
+
+			const fields = [
+				{
+					input: document.getElementById("contact-name"),
+					error: document.getElementById("name-error"),
+					message: "Please enter your full name."
+				},
+				{
+					input: document.getElementById("contact-email"),
+					error: document.getElementById("email-error"),
+					message: "Please enter a valid email address."
+				},
+				{
+					input: document.getElementById("contact-message"),
+					error: document.getElementById("message-error"),
+					message: "Please enter a message."
+				}
+			];
+
+			let firstInvalid = null;
+
+			fields.forEach(function(field) {
+				const input = field.input;
+				const error = field.error;
+				const value = input.value.trim();
+
+				let invalid = value === "";
+
+				if (input.type === "email" && value !== "") {
+					invalid = !input.validity.valid;
+				}
+
+				if (invalid) {
+					error.textContent = field.message;
+					error.hidden = false;
+					input.setAttribute("aria-invalid", "true");
+
+					if (!firstInvalid) {
+						firstInvalid = input;
+					}
+				} else {
+					error.textContent = "";
+					error.hidden = true;
+					input.removeAttribute("aria-invalid");
+				}
+			});
+
+			const status = document.getElementById("form-status");
+
+			if (firstInvalid) {
+				status.textContent = "Please correct the errors in the form.";
+				firstInvalid.focus();
+			} else {
+				status.textContent =
+					"Your information is valid. This demo form does not send messages.";
+			}
+		});
+	</script>
+
 </body>
 </html>
 				

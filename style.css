@@ -94,23 +94,12 @@ article {
 a {
     color: #0056b3;
 }
-/* Links */
-a {
-    color: #0056b3;
-}
 
 a:focus-visible {
     outline: 3px solid #ff9900;
     outline-offset: 4px;
 }
 
-/* Footer */
-footer {
-    background-color: var(--navy);
-    color: var(--white);
-    text-align: center;
-    padding: 24px;
-}
 
 /* Footer */
 footer {
@@ -152,4 +141,77 @@ footer {
 /* ID Selector */
 #portfolio-home {
     scroll-margin-top: 24px;
+}
+
+/* Contact Form Styling */
+
+#contact-form {
+    max-width: 600px;
+    margin: 24px auto;
+}
+
+#contact-form fieldset {
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+#contact-form legend {
+    font-weight: 700;
+    padding: 0 8px;
+}
+
+#contact-form label {
+    display: block;
+    font-weight: 600;
+    margin: 16px 0 8px;
+}
+
+#contact-form input,
+#contact-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 2px solid #64748b;
+    border-radius: 6px;
+    font: inherit;
+    background-color: #ffffff;
+    color: #14213d;
+}
+
+#contact-form input:focus-visible,
+#contact-form textarea:focus-visible,
+#contact-form button:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+#contact-form button {
+    background-color: #14213d;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 24px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#contact-form button:hover {
+    background-color: #243b63;
+}
+
+#contact-form [aria-invalid="true"] {
+    border-color: #b91c1c;
+}
+
+.form-error {
+    color: #b91c1c;
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+.form-error[hidden] {
+    display: none;
 }
