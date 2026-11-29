@@ -33,7 +33,15 @@
 			<article>
 				<h3>The History of the Sith</h3>
 				<p>My first HTML website, created as part of my Web Development coursework. This project explores the history of the Sith from the Star Wars universe.</p>
-				<p>The website demonstrates my understanding of basic HTML document structure, semantic elements, headings, lists, images, and navigation.</p>
+				<button type="button" id="details-button"
+					aria-expanded="false"
+					aria-controls="project-details">
+					Show Project Details
+				</button>
+
+				<div id="project-details" hidden>
+					<p>The website demonstrates my understanding of basic HTML document structure, semantic elements, headings, lists, images, and navigation.</p>
+				</div>
 				<p>
 					<a href="https://jzedonis15.github.io/history-of-the-sith/"> View My Sith History Website</a>
 				</p>
@@ -62,6 +70,7 @@
 	<footer>
 		<p>&copy; 2026 Justin Zedonis. All rights reserved.</p>
 	</footer>
+    <script src="script.js"></script>
 </body>
 </html>
 		
