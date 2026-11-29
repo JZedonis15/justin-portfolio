@@ -67,6 +67,15 @@
 				<p>Email: justinzedonis@gmail.com</p>
 				<p>Github:<a href="https://github.com/JZedonis15">View My GitHub Profile</a></p>
 			</address>
+			<div id="github-profile">
+				<h3>GitHub Profile Statistics</h3>
+				<p id="github-status" role="status" aria-live="polite">
+					Loading GitHub profile...
+				</p>
+				<p id="github-username"></p>
+				<p id="github-repos"></p>
+				<p id="github-followers"></p>
+			</div>
 		</section>
 		
 		<section aria-labelledby="contact-form-heading">
@@ -110,69 +119,7 @@
 		<p>&copy; 2026 Justin Zedonis. All rights reserved.</p>
 	</footer>
 	
-	<script>
-		const form = document.getElementById("contact-form");
-
-		form.addEventListener("submit", function(event) {
-			event.preventDefault();
-
-			const fields = [
-				{
-					input: document.getElementById("contact-name"),
-					error: document.getElementById("name-error"),
-					message: "Please enter your full name."
-				},
-				{
-					input: document.getElementById("contact-email"),
-					error: document.getElementById("email-error"),
-					message: "Please enter a valid email address."
-				},
-				{
-					input: document.getElementById("contact-message"),
-					error: document.getElementById("message-error"),
-					message: "Please enter a message."
-				}
-			];
-
-			let firstInvalid = null;
-
-			fields.forEach(function(field) {
-				const input = field.input;
-				const error = field.error;
-				const value = input.value.trim();
-
-				let invalid = value === "";
-
-				if (input.type === "email" && value !== "") {
-					invalid = !input.validity.valid;
-				}
-
-				if (invalid) {
-					error.textContent = field.message;
-					error.hidden = false;
-					input.setAttribute("aria-invalid", "true");
-
-					if (!firstInvalid) {
-						firstInvalid = input;
-					}
-				} else {
-					error.textContent = "";
-					error.hidden = true;
-					input.removeAttribute("aria-invalid");
-				}
-			});
-
-			const status = document.getElementById("form-status");
-
-			if (firstInvalid) {
-				status.textContent = "Please correct the errors in the form.";
-				firstInvalid.focus();
-			} else {
-				status.textContent =
-					"Your information is valid. This demo form does not send messages.";
-			}
-		});
-	</script>
+	<script src="script.js"></script>
 
 </body>
 </html>

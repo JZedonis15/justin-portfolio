@@ -215,3 +215,20 @@ footer {
 .form-error[hidden] {
     display: none;
 }
+/* GitHub profile card */
+#github-profile {
+    background-color: #F4F7FB;
+    border: 1px solid #14213D;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+    color: #14213D;
+}
+
+#github-profile h3 {
+    margin-top: 0;
+}
+
+#github-profile p {
+    margin: 8px 0;
+}

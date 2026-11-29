@@ -98,4 +98,36 @@ if (form) {
             }
         });
     });
+}// Fetch live GitHub profile data
+const githubProfile = document.querySelector("#github-profile");
+
+if (githubProfile) {
+    const githubStatus = document.querySelector("#github-status");
+
+    fetch("https://api.github.com/users/JZedonis15")
+        .then(function(response) {
+            if (!response.ok) {
+                throw new Error("Unable to load GitHub profile.");
+            }
+
+            return response.json();
+        })
+        .then(function(data) {
+            document.querySelector("#github-username").textContent =
+                "Username: " + data.login;
+
+            document.querySelector("#github-repos").textContent =
+                "Public Repositories: " + data.public_repos;
+
+            document.querySelector("#github-followers").textContent =
+                "Followers: " + data.followers;
+
+            githubStatus.textContent = "GitHub profile loaded successfully.";
+        })
+        .catch(function(error) {
+            githubStatus.textContent =
+                "Unable to load GitHub data. Please try again later.";
+
+            console.error(error);
+        });
 }
